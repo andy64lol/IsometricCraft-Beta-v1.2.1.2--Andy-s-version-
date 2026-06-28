@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IsometricCraft — Reverse Engineering Test</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', sans-serif; padding: 24px; }
+    h1 { color: #58a6ff; margin-bottom: 4px; font-size: 22px; }
+    .subtitle { color: #8b949e; margin-bottom: 24px; font-size: 13px; }
+    h2 { color: #58a6ff; font-size: 15px; margin: 24px 0 10px; border-bottom: 1px solid #21262d; padding-bottom: 6px; }
+    .card { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #21262d; font-size: 13px; }
+    .row:last-child { border-bottom: none; }
+    .badge { min-width: 22px; text-align: center; font-size: 15px; }
+    .label { flex: 1; }
+    .status { font-size: 12px; color: #8b949e; }
+    .status.pass { color: #3fb950; }
+    .status.fail { color: #f85149; }
+    .status.pending { color: #d29922; }
+    button {
+      background: #238636; color: #fff; border: none; border-radius: 6px;
+      padding: 8px 16px; cursor: pointer; font-size: 13px; margin-top: 8px;
+    }
+    button:hover { background: #2ea043; }
+    button.secondary { background: #21262d; border: 1px solid #30363d; }
+    button.secondary:hover { background: #30363d; }
+    pre {
+      background: #0d1117; border: 1px solid #21262d; border-radius: 6px;
+      padding: 12px; font-size: 12px; overflow-x: auto; color: #c9d1d9;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    #log { max-height: 260px; overflow-y: auto; }
+    .log-line { padding: 2px 0; font-size: 12px; }
+    .log-line.ok { color: #3fb950; }
+    .log-line.err { color: #f85149; }
+    .log-line.info { color: #8b949e; }
+    .log-line.warn { color: #d29922; }
+    iframe { width: 100%; height: 420px; border: 1px solid #21262d; border-radius: 8px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+    #copy-btn { position: relative; }
+    #copied { display: none; color: #3fb950; font-size: 12px; margin-left: 8px; }
+  </style>
+</head>
+<body>
+
+<h1>IsometricCraft — Reverse Engineering Test</h1>
+<p class="subtitle">Automated checks to verify what the reverse engineering produced and whether injection points work.</p>
+
+<div class="grid2">
+
+  <div>
+    <h2>1 — Extracted File Checks</h2>
+    <div class="card" id="file-checks">
+      <div class="row"><span class="badge">⏳</span><span class="label">Checking files…</span></div>
+    </div>
+    <button onclick="runFileChecks()">Re-run file checks</button>
+
+    <h2>2 — Game Injection Test</h2>
+    <div class="card">
+      <p style="font-size:13px;color:#8b949e;margin-bottom:10px;">
+        Open the game in the frame below, wait for it to load, then click <strong>Run injection test</strong>.
+        The test reads <code>window.vm</code> and <code>window.scaffolding</code> from the iframe.
+      </p>
+      <button onclick="loadGame()">Load game in frame</button>
+      <button class="secondary" style="margin-left:8px" onclick="runInjectionTest()">Run injection test</button>
+    </div>
+    <div id="game-frame-wrap" style="display:none;margin-top:12px;">
+      <iframe id="game-frame" src="" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+    </div>
+  </div>
+
+  <div>
+    <h2>3 — Console Snippet</h2>
+    <div class="card">
+      <p style="font-size:13px;color:#8b949e;margin-bottom:10px;">
+        Open <a href="original-app/index.html" target="_blank" style="color:#58a6ff">the game</a> in a new tab,
+        open DevTools → Console, and paste this snippet to verify the injection API manually:
+      </p>
+      <pre id="snippet">// Paste in the game's DevTools console after it loads:
+
+(function() {
+  const checks = [];
+
+  // 1. Core globals
+  checks.push(['window.vm exists', !!window.vm]);
+  checks.push(['window.scaffolding exists', !!window.scaffolding]);
+  checks.push(['window.Scratch exists', !!window.Scratch]);
+  checks.push(['Scratch.renderer exists', !!window.Scratch?.renderer]);
+  checks.push(['Scratch.audioEngine exists', !!window.Scratch?.audioEngine]);
+
+  // 2. VM internals
+  checks.push(['vm.runtime exists', !!window.vm?.runtime]);
+  checks.push(['Stage target accessible', !!window.vm?.runtime?.getTargetForStage()]);
+  checks.push(['Extension manager present', !!window.vm?.extensionManager]);
+
+  // 3. Cloud
+  const stage = window.vm?.runtime?.getTargetForStage();
+  const vars = stage ? Object.values(stage.variables) : [];
+  const cloudVars = vars.filter(v => v.name?.startsWith('\u2601'));
+  checks.push([`Cloud variables found (${cloudVars.length})`, cloudVars.length > 0]);
+
+  // 4. Three.js (loaded by game ext)
+  checks.push(['THREE global exists', typeof THREE !== 'undefined']);
+
+  // Print results
+  console.group('%c[RE Test Results]', 'color:#58a6ff;font-weight:bold');
+  let pass = 0;
+  for (const [label, ok] of checks) {
+    const icon = ok ? '\u2705' : '\u274c';
+    console.log(`${icon} ${label}`);
+    if (ok) pass++;
+  }
+  console.log(`\n${pass}/${checks.length} checks passed`);
+  console.groupEnd();
+
+  return `${pass}/${checks.length} passed`;
+})();</pre>
+      <button id="copy-btn" onclick="copySnippet()">Copy snippet</button>
+      <span id="copied">Copied!</span>
+    </div>
+
+    <h2>4 — Test Log</h2>
+    <div class="card">
+      <pre id="log"><span class="log-line info">No tests run yet.</span></pre>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const FILES_TO_CHECK = [
+    { path: 'scripts/isometriccraft-game-ext.js',   label: 'IsometricCraft game extension',    minBytes: 1_000_000 },
+    { path: 'scripts/three-r153.js',                label: 'Three.js r153',                    minBytes: 500_000  },
+    { path: 'scripts/scratch-vm-core.js',           label: 'Scratch VM core',                  minBytes: 50_000   },
+    { path: 'scripts/scratch-render-webgl.js',      label: 'scratch-render WebGL renderer',    minBytes: 50_000   },
+    { path: 'scripts/matter-physics-engine.js',     label: 'matter-js physics engine',         minBytes: 100_000  },
+    { path: 'scripts/penguinmod-compositing-ext.js',label: 'PenguinMod compositing extension', minBytes: 30_000   },
+    { path: 'scripts/expantanum-bignum.js',         label: 'ExpantaNum big number library',    minBytes: 30_000   },
+    { path: 'scripts/jszip.js',                     label: 'JSZip',                            minBytes: 100_000  },
+    { path: 'scripts/fflate-compression.js',        label: 'fflate compression',               minBytes: 30_000   },
+    { path: 'scripts/dompurify-sanitizer.js',       label: 'DOMPurify sanitizer',              minBytes: 20_000   },
+    { path: 'scripts/_catalog.json',                label: 'Module catalog JSON',              minBytes: 100      },
+    { path: 'styles.css',                           label: 'Extracted styles',                 minBytes: 10       },
+    { path: 'reverse-engineering/attempt2/webcrack-out/deobfuscated.js',  label: 'Full deobfuscated bundle (8.4 MB)', minBytes: 5_000_000 },
+    { path: 'reverse-engineering/attempt2/webcrack-out/290.js',           label: 'Game ext module raw (290.js)',      minBytes: 500_000   },
+    { path: 'reverse-engineering/attempt1/custom-overlay-example.js',     label: 'Custom overlay example',           minBytes: 100       },
+  ];
+
+  const logEl = document.getElementById('log');
+  function log(msg, cls = 'info') {
+    const line = document.createElement('div');
+    line.className = `log-line ${cls}`;
+    line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+    if (logEl.querySelector('.log-line.info')?.textContent?.includes('No tests run')) logEl.innerHTML = '';
+    logEl.appendChild(line);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  async function runFileChecks() {
+    const container = document.getElementById('file-checks');
+    container.innerHTML = '';
+    log('Running file checks…');
+    let pass = 0;
+    for (const f of FILES_TO_CHECK) {
+      const row = document.createElement('div');
+      row.className = 'row';
+      try {
+        const res = await fetch(f.path, { method: 'HEAD' });
+        const size = parseInt(res.headers.get('content-length') || '0');
+        const ok = res.ok && (size === 0 || size >= f.minBytes);
+        const badge = ok ? '✅' : '⚠️';
+        const statusClass = ok ? 'pass' : 'fail';
+        const sizeStr = size > 0 ? ` (${(size / 1024).toFixed(0)} KB)` : '';
+        row.innerHTML = `<span class="badge">${badge}</span><span class="label">${f.label}</span><span class="status ${statusClass}">${res.ok ? 'Found' + sizeStr : 'MISSING'}</span>`;
+        if (ok) pass++;
+        log(`${ok ? '✅' : '⚠️'} ${f.label}${sizeStr}`, ok ? 'ok' : 'warn');
+      } catch (e) {
+        row.innerHTML = `<span class="badge">❌</span><span class="label">${f.label}</span><span class="status fail">Error: ${e.message}</span>`;
+        log(`❌ ${f.label}: ${e.message}`, 'err');
+      }
+      container.appendChild(row);
+    }
+    log(`File checks done: ${pass}/${FILES_TO_CHECK.length} passed`, pass === FILES_TO_CHECK.length ? 'ok' : 'warn');
+  }
+
+  function loadGame() {
+    const wrap = document.getElementById('game-frame-wrap');
+    const frame = document.getElementById('game-frame');
+    frame.src = 'original-app/index.html';
+    wrap.style.display = 'block';
+    log('Loading game in iframe… wait for it to fully load before running injection test.', 'info');
+  }
+
+  function runInjectionTest() {
+    const frame = document.getElementById('game-frame');
+    if (!frame.src || frame.src === location.href) {
+      log('Load the game first (click "Load game in frame")', 'warn');
+      return;
+    }
+    log('Running injection test on iframe…');
+    try {
+      const win = frame.contentWindow;
+      const checks = [
+        ['window.vm exists',              !!win.vm],
+        ['window.scaffolding exists',     !!win.scaffolding],
+        ['window.Scratch exists',         !!win.Scratch],
+        ['Scratch.renderer exists',       !!win.Scratch?.renderer],
+        ['Scratch.audioEngine exists',    !!win.Scratch?.audioEngine],
+        ['vm.runtime exists',             !!win.vm?.runtime],
+        ['Stage target accessible',       !!win.vm?.runtime?.getTargetForStage()],
+        ['Extension manager present',     !!win.vm?.extensionManager],
+      ];
+      let pass = 0;
+      for (const [label, ok] of checks) {
+        log(`${ok ? '✅' : '❌'} ${label}`, ok ? 'ok' : 'err');
+        if (ok) pass++;
+      }
+      log(`Injection test: ${pass}/${checks.length} checks passed`, pass === checks.length ? 'ok' : 'warn');
+    } catch (e) {
+      log(`Injection test error: ${e.message} — if cross-origin, open the game in a separate tab and use the console snippet instead.`, 'err');
+    }
+  }
+
+  function copySnippet() {
+    const text = document.getElementById('snippet').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const el = document.getElementById('copied');
+      el.style.display = 'inline';
+      setTimeout(() => el.style.display = 'none', 2000);
+    });
+  }
+
+  runFileChecks();
+</script>
+</body>
+</html>
