@@ -1,0 +1,169 @@
+=========================================================
+REVERSE ENGINEERING GUIDE (PENGUINMOD WEB BUILD)
+Simplified Technical English (STE)
+=========================================================
+
+PURPOSE
+---------------------------------------------------------
+This document describes how to analyze and modify a
+PenguinMod packaged web project.
+
+The goal is to improve readability, understand structure,
+and customize the interface and behavior.
+
+This guide is for learning and personal modification only.
+
+=========================================================
+PROJECT STRUCTURE
+---------------------------------------------------------
+
+A typical export contains:
+
+- index.html
+  Starts the application in the browser.
+
+- script.js
+  Main bundled JavaScript file.
+  Contains:
+  - Webpack runtime
+  - Scratch/PenguinMod engine
+  - Project logic
+  - UI system
+
+- assets/
+  Images, sounds, and other media files.
+
+=========================================================
+IMPORTANT RULES
+---------------------------------------------------------
+
+1. Do not assume script.js is clean source code.
+   It is a compiled bundle.
+
+2. Do not edit script.js directly for structure changes.
+   It is not modular source.
+
+3. Treat script.js as a runtime system.
+
+4. Use browser tools for inspection when possible.
+
+=========================================================
+RECOMMENDED WORKFLOW
+---------------------------------------------------------
+
+STEP 1: IDENTIFY BUNDLER
+
+Search inside script.js for:
+
+- "__webpack_require__"
+- "webpackChunk"
+- "createElement('script')"
+
+If found, the project uses Webpack.
+
+---------------------------------------------------------
+
+STEP 2: FORMAT FOR READABILITY
+
+Use a formatter:
+
+- Prettier or equivalent tool
+
+Command:
+npx prettier --write script.js
+
+Note:
+Large files may take time to process.
+
+---------------------------------------------------------
+
+STEP 3: INSPECT IN BROWSER
+
+Open index.html in a browser.
+
+Use Developer Tools:
+
+- Sources tab
+- Pretty print button "{}"
+- Search functions:
+  - Scratch
+  - VM
+  - renderer
+  - stage
+
+---------------------------------------------------------
+
+STEP 4: FIND MAIN SYSTEMS
+
+Search for these components:
+
+- Scratch VM
+- runtime
+- GUI
+- renderer
+- stage canvas
+
+These control game behavior and visuals.
+
+---------------------------------------------------------
+
+STEP 5: UI MODIFICATION (SAFE METHOD)
+
+Do NOT remove required HTML elements.
+
+Instead:
+
+- Hide UI elements with CSS
+- Override UI with JavaScript
+- Add custom HTML overlay
+
+Example:
+
+document.querySelector(".ui").style.display = "none";
+
+---------------------------------------------------------
+
+STEP 6: CUSTOM OVERLAY SYSTEM
+
+Create a new UI layer:
+
+- HUD container
+- custom menus
+- custom controls
+
+Keep engine unchanged.
+
+Example:
+<div id="hud"></div>
+
+---------------------------------------------------------
+
+STEP 7: ASSET USAGE
+
+Assets are located in /assets.
+
+Use them directly in custom UI or game systems.
+
+=========================================================
+SAFETY AND STABILITY NOTES
+---------------------------------------------------------
+
+- Do not remove webpack runtime code.
+- Do not rename module IDs.
+- Do not delete unknown functions.
+- Make changes in layers, not inside the bundle.
+
+=========================================================
+GOAL OF MODIFICATION
+---------------------------------------------------------
+
+The final objective is:
+
+- Keep PenguinMod engine working
+- Remove Scratch appearance
+- Add custom interface layer
+- Improve game presentation
+
+=========================================================
+END OF FILE
+=========================================================
