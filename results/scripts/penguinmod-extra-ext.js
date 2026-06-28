@@ -5,10 +5,10 @@
  *
  * PenguinMod extra blocks extension. Additional utility blocks (BlockType + ArgumentType + SandboxRunner heavy).
  */
+import n from "./scratch-argument-types.js";
+import i from "./scratch-block-types.js";
+import r from "./scratch-cast.js";
 
-const n = require("./3.js");
-const i = require("./1.js");
-const r = require("./2.js");
 let o;
 let s;
 let a;
@@ -234,7 +234,7 @@ const eA = (A, e, t, n, i) => {
     AA(r.id, n, i);
   }
 };
-module.exports = class {
+export default class {
   constructor(A) {
     this.runtime = A;
     this.runtime.on("RUNTIME_DISPOSED", $);

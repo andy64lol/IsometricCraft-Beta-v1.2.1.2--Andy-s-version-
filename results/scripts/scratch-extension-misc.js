@@ -5,18 +5,18 @@
  *
  * Scratch miscellaneous extension module. Uses BlockType, ArgumentType and Cast for additional built-in blocks.
  */
+import n from "../reverse-engineering/attempt2/webcrack-out/4.js";
+import i from "./scratch-block-types.js";
+import r from "./scratch-argument-types.js";
+import s from "./scratch-cast.js";
+import a from "../reverse-engineering/attempt2/webcrack-out/8.js";
 
-const n = require("./4.js");
-const i = require("./1.js");
-const r = require("./3.js");
 const o = new (require("./28.js"))();
-const s = require("./2.js");
-const a = require("./8.js");
 const B = {
   isNoop: true,
 };
 let c = 0;
-module.exports = class {
+export default class {
   constructor(A) {
     this.runtime = A;
     this.pausedScripts = Object.create(null);

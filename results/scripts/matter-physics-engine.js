@@ -5,8 +5,8 @@
  *
  * matter-js 0.20.0 (full build). 2D rigid-body physics engine used by a PenguinMod physics extension for Scratch sprites.
  */
+import e from "../reverse-engineering/attempt2/webcrack-out/14.js";
 
-var e = require("./14.js");
 /*!
  * matter-js 0.20.0 by @liabru
  * http://brm.io/matter-js/
@@ -5938,4 +5938,4 @@ t = function () {
     },
   ]);
 };
-module.exports = t();
+export default t();

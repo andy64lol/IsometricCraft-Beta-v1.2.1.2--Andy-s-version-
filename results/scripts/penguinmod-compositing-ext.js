@@ -5,12 +5,12 @@
  *
  * PenguinMod canvas compositing extension. Exposes all 26 globalCompositeOperation blend modes, CSS filters, fonts and shadows as Scratch blocks.
  */
+import n from "./scratch-block-types.js";
+import i from "./scratch-argument-types.js";
+import r from "../reverse-engineering/attempt2/webcrack-out/418.js";
+import o from "../reverse-engineering/attempt2/webcrack-out/9.js";
+import "../reverse-engineering/attempt2/webcrack-out/6.js";
 
-const n = require("./1.js");
-const i = require("./3.js");
-require("./6.js");
-const r = require("./418.js");
-const o = require("./9.js");
 const s = "https://studio.penguinmod.com/favicon.ico";
 const a = [
   [
@@ -166,7 +166,7 @@ const a = [
   ],
   ["word spacing", "wordSpacing", i.NUMBER, "0"],
 ];
-module.exports = class {
+export default class {
   constructor(A) {
     this.runtime = A;
     this.lastVars = [];

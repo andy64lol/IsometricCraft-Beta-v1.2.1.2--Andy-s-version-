@@ -5,7 +5,6 @@
  *
  * ExpantaNum arbitrary-precision number library. Handles numbers beyond JS safe integer range (resource counters, large values).
  */
-
 var n;
 (function (i) {
   "use strict";

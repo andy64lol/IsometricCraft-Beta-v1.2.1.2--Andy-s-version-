@@ -5,6 +5,13 @@
  *
  * PenguinMod drawing extension. Provides advanced canvas drawing blocks including custom shapes, paths and transforms.
  */
+import r from "../reverse-engineering/attempt2/webcrack-out/5.js";
+import o from "./scratch-cast.js";
+import s from "./scratch-block-types.js";
+import a from "../reverse-engineering/attempt2/webcrack-out/248.js";
+import B from "../reverse-engineering/attempt2/webcrack-out/51.js";
+import c from "../reverse-engineering/attempt2/webcrack-out/250.js";
+import g from "../reverse-engineering/attempt2/webcrack-out/113.js";
 
 var n;
 function i(A, e, t) {
@@ -42,13 +49,6 @@ function i(A, e, t) {
   }
   return A;
 }
-const r = require("./5.js");
-const o = require("./2.js");
-const s = require("./1.js");
-const a = require("./248.js");
-const B = require("./51.js");
-const c = require("./250.js");
-const g = require("./113.js");
 g.IntermediateScript;
 g.IntermediateRepresentation;
 const E = (A) => {
@@ -2327,4 +2327,4 @@ i(F, "exports", {
 i(F, "unstable_exports", n.exports);
 i(F, "_extensionJSInfo", {});
 F.testingApparatus = null;
-module.exports = F;
+export default F;

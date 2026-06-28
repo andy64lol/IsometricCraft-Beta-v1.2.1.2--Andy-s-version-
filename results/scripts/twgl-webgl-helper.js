@@ -5,7 +5,6 @@
  *
  * TWGL.js 4.4.0 (Tiny WebGL). Used by scratch-render to simplify shader compilation, uniforms and texture management.
  */
-
 /*!
  * @license twgl.js 4.4.0 Copyright (c) 2015, Gregg Tavares All Rights Reserved.
  * Available via the MIT license.
@@ -5354,4 +5353,4 @@ n = function () {
     },
   ]);
 };
-module.exports = n();
+export default n();

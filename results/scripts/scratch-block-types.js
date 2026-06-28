@@ -5,8 +5,7 @@
  *
  * BlockType constants (BOOLEAN, COMMAND, HAT, LOOP, REPORTER…). Required by every Scratch extension module.
  */
-
-module.exports = {
+export default {
   BOOLEAN: "Boolean",
   BUTTON: "button",
   LABEL: "label",

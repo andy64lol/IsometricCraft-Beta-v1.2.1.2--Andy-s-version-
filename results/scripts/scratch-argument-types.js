@@ -5,8 +5,7 @@
  *
  * ArgumentType constants (ANGLE, BOOLEAN, COLOR, NUMBER, STRING, IMAGE, VARIABLE…). Used when defining extension blocks.
  */
-
-module.exports = {
+export default {
   ANGLE: "angle",
   BOOLEAN: "Boolean",
   COLOR: "color",

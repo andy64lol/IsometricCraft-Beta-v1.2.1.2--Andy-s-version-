@@ -5,6 +5,17 @@
  *
  * scratch-audioengine. Wraps the Web Audio API context, manages sound effects and music playback for the project.
  */
+import r from "../reverse-engineering/attempt2/webcrack-out/545.js";
+import o from "../reverse-engineering/attempt2/webcrack-out/59.js";
+import s from "../reverse-engineering/attempt2/webcrack-out/547.js";
+import a from "../reverse-engineering/attempt2/webcrack-out/548.js";
+import B from "../reverse-engineering/attempt2/webcrack-out/550.js";
+import c from "../reverse-engineering/attempt2/webcrack-out/551.js";
+import g from "../reverse-engineering/attempt2/webcrack-out/552.js";
+import E from "../reverse-engineering/attempt2/webcrack-out/553.js";
+import Q from "../reverse-engineering/attempt2/webcrack-out/554.js";
+import u from "../reverse-engineering/attempt2/webcrack-out/145.js";
+import l from "../reverse-engineering/attempt2/webcrack-out/555.js";
 
 function n(A, e) {
   return (
@@ -95,18 +106,7 @@ function i(A, e) {
   }
   return n;
 }
-const r = require("./545.js");
-const o = require("./59.js");
-const s = require("./547.js");
-const a = require("./548.js");
-const B = require("./550.js");
-const c = require("./551.js");
-const g = require("./552.js");
-const E = require("./553.js");
-const Q = require("./554.js");
-const u = require("./145.js");
-const l = require("./555.js");
-module.exports = class {
+export default class {
   constructor(
     A = (() => {
       const A = window.AudioContext || window.webkitAudioContext;

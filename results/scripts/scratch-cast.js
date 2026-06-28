@@ -5,8 +5,8 @@
  *
  * Cast utility class. Provides toNumber(), toBoolean(), toString(), toRgbColorList() — safe type coercion for block args.
  */
+import n from "../reverse-engineering/attempt2/webcrack-out/8.js";
 
-const n = require("./8.js");
 const i = (A) => {
   if (typeof A != "string") {
     return false;
@@ -146,4 +146,4 @@ class r {
     }
   }
 }
-module.exports = r;
+export default r;

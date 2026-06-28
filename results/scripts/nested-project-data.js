@@ -5,8 +5,7 @@
  *
  * Nested Scratch project JSON data. Contains a sub-project embedded inside the main bundle (nested: { project: { … } }).
  */
-
-module.exports = {
+export default {
   nested: {
     project: {
       nested: {

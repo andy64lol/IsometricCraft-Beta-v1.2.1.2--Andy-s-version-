@@ -5,17 +5,17 @@
  *
  * Node.js Buffer polyfill for the browser. Provides Buffer.from(), Buffer.alloc() etc. required by JSZip and other modules.
  */
+import A from "../reverse-engineering/attempt2/webcrack-out/14.js";
+import n from "../reverse-engineering/attempt2/webcrack-out/153.js";
+import i from "../reverse-engineering/attempt2/webcrack-out/154.js";
+import r from "../reverse-engineering/attempt2/webcrack-out/155.js";
 
-var A = require("./14.js");
 /*!
  * The buffer module from node.js, for the browser.
  *
  * @author   Feross Aboukhadijeh <http://feross.org>
  * @license  MIT
  */
-var n = require("./153.js");
-var i = require("./154.js");
-var r = require("./155.js");
 function o() {
   if (a.TYPED_ARRAY_SUPPORT) {
     return 2147483647;
@@ -536,14 +536,14 @@ function D(A, e, t) {
     return t;
   })(n);
 }
-exports.Buffer = a;
-exports.SlowBuffer = function (A) {
+export const Buffer = a;
+export const SlowBuffer = function (A) {
   if (+A != A) {
     A = 0;
   }
   return a.alloc(+A);
 };
-exports.INSPECT_MAX_BYTES = 50;
+export const INSPECT_MAX_BYTES = 50;
 a.TYPED_ARRAY_SUPPORT =
   A.TYPED_ARRAY_SUPPORT !== undefined
     ? A.TYPED_ARRAY_SUPPORT
@@ -565,7 +565,7 @@ a.TYPED_ARRAY_SUPPORT =
           return false;
         }
       })();
-exports.kMaxLength = o();
+export const kMaxLength = o();
 a.poolSize = 8192;
 a._augment = function (A) {
   A.__proto__ = a.prototype;

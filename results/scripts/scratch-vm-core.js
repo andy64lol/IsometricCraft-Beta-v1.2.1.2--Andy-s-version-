@@ -5,6 +5,38 @@
  *
  * Scratch VirtualMachine class. Controls project loading, green flag, pause/resume, threads, and target management.
  */
+import _mod23_0 from "./node-buffer-polyfill.js";
+import _mod57_1 from "../reverse-engineering/attempt2/webcrack-out/57.js";
+import _mod56_2 from "../reverse-engineering/attempt2/webcrack-out/56.js";
+import _mod124_3 from "../reverse-engineering/attempt2/webcrack-out/124.js";
+import s from "../reverse-engineering/attempt2/webcrack-out/32.js";
+import a from "./jszip.js";
+import c from "../reverse-engineering/attempt2/webcrack-out/98.js";
+import g from "../reverse-engineering/attempt2/webcrack-out/168.js";
+import E from "../reverse-engineering/attempt2/webcrack-out/5.js";
+import Q from "../reverse-engineering/attempt2/webcrack-out/6.js";
+import u from "./scratch-vm-runtime.js";
+import l from "../reverse-engineering/attempt2/webcrack-out/12.js";
+import h from "../reverse-engineering/attempt2/webcrack-out/76.js";
+import w from "../reverse-engineering/attempt2/webcrack-out/17.js";
+import C from "../reverse-engineering/attempt2/webcrack-out/79.js";
+import I from "../reverse-engineering/attempt2/webcrack-out/25.js";
+import M from "../reverse-engineering/attempt2/webcrack-out/55.js";
+import d from "../reverse-engineering/attempt2/webcrack-out/4.js";
+import p from "../reverse-engineering/attempt2/webcrack-out/70.js";
+import m from "../reverse-engineering/attempt2/webcrack-out/22.js";
+import f from "../reverse-engineering/attempt2/webcrack-out/125.js";
+import Y from "../reverse-engineering/attempt2/webcrack-out/468.js";
+import T from "../reverse-engineering/attempt2/webcrack-out/26.js";
+import G from "../reverse-engineering/attempt2/webcrack-out/66.js";
+import b from "./penguinmod-drawing-ext.js";
+import S from "../reverse-engineering/attempt2/webcrack-out/51.js";
+import "../reverse-engineering/attempt2/webcrack-out/469.js";
+
+const B = _mod23_0.Buffer;
+const F = _mod57_1.loadCostume;
+const D = _mod56_2.loadSound;
+const U = _mod124_3.exportCostume;
 
 function n(A, e) {
   var t = Object.keys(A);
@@ -76,43 +108,16 @@ o =
   typeof TextEncoder == "undefined"
     ? require("./38.js").TextEncoder
     : TextEncoder;
-const s = require("./32.js");
-const a = require("./33.js");
-const B = require("./23.js").Buffer;
-const c = require("./98.js");
-const g = require("./168.js");
-const E = require("./5.js");
-const Q = require("./6.js");
-const u = require("./107.js");
-const l = require("./12.js");
-const h = require("./76.js");
-const w = require("./17.js");
-const C = require("./79.js");
-const I = require("./25.js");
-const M = require("./55.js");
-const d = require("./4.js");
-const p = require("./70.js");
-const m = require("./22.js");
-const f = require("./125.js");
-const F = require("./57.js").loadCostume;
-const D = require("./56.js").loadSound;
-const Y = require("./468.js");
 const N = Y.serializeSounds;
 const y = Y.serializeCostumes;
-require("./469.js");
-const U = require("./124.js").exportCostume;
-const T = require("./26.js");
 const x = ["_mouse_", "_stage_", "_edge_", "_myself_", "_random_"];
 const R = "https://library.penguinmod.com/";
-const G = require("./66.js");
-const b = require("./68.js");
-const S = require("./51.js");
 require("./470.js").SyntheticModule;
 const H = [];
 d.setup({
   missingTranslation: "ignore",
 });
-module.exports = class extends s {
+export default class extends s {
   constructor() {
     super();
     r(this, "_projectZip", new a());

@@ -5,8 +5,7 @@
  *
  * Scratch locale data. Maps ~30 language codes to display names and locale strings for the Scratch GUI/menus.
  */
-
-module.exports = {
+export default {
   menuMap: {
     cs: [
       {

@@ -5,6 +5,23 @@
  *
  * scratch-render WebGL renderer. Manages the game canvas, sprite drawing, skin updates, and the overlay DOM layer.
  */
+import r from "../reverse-engineering/attempt2/webcrack-out/32.js";
+import o from "../reverse-engineering/attempt2/webcrack-out/483.js";
+import s from "./twgl-webgl-helper.js";
+import a from "../reverse-engineering/attempt2/webcrack-out/39.js";
+import B from "../reverse-engineering/attempt2/webcrack-out/35.js";
+import c from "../reverse-engineering/attempt2/webcrack-out/489.js";
+import g from "../reverse-engineering/attempt2/webcrack-out/490.js";
+import E from "../reverse-engineering/attempt2/webcrack-out/128.js";
+import Q from "../reverse-engineering/attempt2/webcrack-out/494.js";
+import u from "../reverse-engineering/attempt2/webcrack-out/58.js";
+import l from "../reverse-engineering/attempt2/webcrack-out/46.js";
+import h from "../reverse-engineering/attempt2/webcrack-out/495.js";
+import w from "../reverse-engineering/attempt2/webcrack-out/496.js";
+import C from "../reverse-engineering/attempt2/webcrack-out/497.js";
+import I from "../reverse-engineering/attempt2/webcrack-out/129.js";
+import M from "../reverse-engineering/attempt2/webcrack-out/80.js";
+import d from "../reverse-engineering/attempt2/webcrack-out/130.js";
 
 function n(A, e) {
   return (
@@ -95,23 +112,6 @@ function i(A, e) {
   }
   return n;
 }
-const r = require("./32.js");
-const o = require("./483.js");
-const s = require("./19.js");
-const a = require("./39.js");
-const B = require("./35.js");
-const c = require("./489.js");
-const g = require("./490.js");
-const E = require("./128.js");
-const Q = require("./494.js");
-const u = require("./58.js");
-const l = require("./46.js");
-const h = require("./495.js");
-const w = require("./496.js");
-const C = require("./497.js");
-const I = require("./129.js");
-const M = require("./80.js");
-const d = require("./130.js");
 const p = s.v3.create();
 const m = new E();
 const f = new E();
@@ -1589,4 +1589,4 @@ T.UseGpuModes = {
   ForceCPU: "ForceCPU",
 };
 T.powerPreference = "default";
-module.exports = T;
+export default T;

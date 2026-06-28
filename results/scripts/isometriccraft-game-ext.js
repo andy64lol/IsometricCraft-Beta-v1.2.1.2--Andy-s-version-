@@ -5,8 +5,8 @@
  *
  * IsometricCraft game extension (1.7 MB nested bundle). Contains the full 3D game logic, Three.js scene setup, block definitions and world rendering.
  */
+import e from "../reverse-engineering/attempt2/webcrack-out/14.js";
 
-var e = require("./14.js");
 var t;
 t = () =>
   (() => {
@@ -56660,4 +56660,4 @@ t = () =>
     })();
     return i.default;
   })();
-module.exports = t();
+export default t();

@@ -5,9 +5,8 @@
  *
  * DOMPurify 2.5.9. HTML sanitizer that prevents XSS when cloud variable values are inserted into the DOM.
  */
-
 /*! @license DOMPurify 2.5.9 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/2.5.9/LICENSE */
-module.exports = (function () {
+export default (function () {
   "use strict";
 
   function A(e) {

@@ -5,6 +5,19 @@
  *
  * Scratch VM support utilities. Object spread helpers, mixin functions and runtime support used throughout the VM.
  */
+import _mod49_0 from "../reverse-engineering/attempt2/webcrack-out/49.js";
+import a from "./scratch-argument-types.js";
+import B from "./scratch-block-types.js";
+import c from "../reverse-engineering/attempt2/webcrack-out/15.js";
+import g from "./scratch-cast.js";
+import E from "../reverse-engineering/attempt2/webcrack-out/7.js";
+import Q from "../reverse-engineering/attempt2/webcrack-out/8.js";
+import l from "../reverse-engineering/attempt2/webcrack-out/4.js";
+import h from "../reverse-engineering/attempt2/webcrack-out/6.js";
+import w from "../reverse-engineering/attempt2/webcrack-out/5.js";
+import C from "../reverse-engineering/attempt2/webcrack-out/17.js";
+
+const u = _mod49_0.translateForCamera;
 
 function n(A, e) {
   var t = Object.keys(A);
@@ -160,17 +173,6 @@ function s(A, e) {
   }
   return n;
 }
-const a = require("./3.js");
-const B = require("./1.js");
-const c = require("./15.js");
-const g = require("./2.js");
-const E = require("./7.js");
-const Q = require("./8.js");
-const u = require("./49.js").translateForCamera;
-const l = require("./4.js");
-const h = require("./6.js");
-const w = require("./5.js");
-const C = require("./17.js");
 const I = "color";
 const M = "saturation";
 const d = "brightness";
@@ -1518,4 +1520,4 @@ class N {
     );
   }
 }
-module.exports = N;
+export default N;

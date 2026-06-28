@@ -5,17 +5,17 @@
  *
  * PenguinMod sandboxed JS extension. Runs JavaScript expressions in an isolated sandbox and returns results to Scratch.
  */
+import i from "./scratch-cast.js";
 
 const n = {
   BlockType: require("./1.js"),
   ArgumentType: require("./3.js"),
   TargetType: require("./15.js"),
 };
-const i = require("./2.js");
 var r = {
   variables: {},
 };
-module.exports = class {
+export default class {
   constructor(A) {
     this.runtime = A;
   }

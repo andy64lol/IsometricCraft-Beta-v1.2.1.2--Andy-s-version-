@@ -5,12 +5,15 @@
  *
  * JSZip 3.x. Reads and writes .zip archives in the browser. Used by Scaffolding to load project.json from zip packages.
  */
+import _mod23_0 from "./node-buffer-polyfill.js";
+import _mod156_1 from "../reverse-engineering/attempt2/webcrack-out/156.js";
+import n from "../reverse-engineering/attempt2/webcrack-out/14.js";
+import i from "../reverse-engineering/attempt2/webcrack-out/48.js";
 
-var e = require("./23.js").Buffer;
-var t = require("./156.js").setImmediate;
-var n = require("./14.js");
-var i = require("./48.js");
-module.exports = (function A(e, t, n) {
+var e = _mod23_0.Buffer;
+var t = _mod156_1.setImmediate;
+
+export default (function A(e, t, n) {
   function i(o, s) {
     if (!t[o]) {
       if (!e[o]) {

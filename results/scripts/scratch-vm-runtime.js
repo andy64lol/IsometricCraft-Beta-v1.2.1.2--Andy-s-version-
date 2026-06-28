@@ -5,6 +5,50 @@
  *
  * Scratch Runtime helper module. Manages targets (sprites/stage), threads, I/O devices and the main update loop.
  */
+import _mod41_0 from "../reverse-engineering/attempt2/webcrack-out/41.js";
+import _mod16_1 from "../reverse-engineering/attempt2/webcrack-out/16.js";
+import s from "../reverse-engineering/attempt2/webcrack-out/32.js";
+import B from "../reverse-engineering/attempt2/webcrack-out/108.js";
+import c from "./scratch-argument-types.js";
+import g from "../reverse-engineering/attempt2/webcrack-out/25.js";
+import E from "../reverse-engineering/attempt2/webcrack-out/111.js";
+import Q from "./scratch-block-types.js";
+import u from "../reverse-engineering/attempt2/webcrack-out/245.js";
+import l from "../reverse-engineering/attempt2/webcrack-out/112.js";
+import h from "../reverse-engineering/attempt2/webcrack-out/69.js";
+import w from "../reverse-engineering/attempt2/webcrack-out/51.js";
+import C from "../reverse-engineering/attempt2/webcrack-out/251.js";
+import I from "../reverse-engineering/attempt2/webcrack-out/15.js";
+import M from "../reverse-engineering/attempt2/webcrack-out/43.js";
+import d from "../reverse-engineering/attempt2/webcrack-out/5.js";
+import p from "../reverse-engineering/attempt2/webcrack-out/100.js";
+import m from "../reverse-engineering/attempt2/webcrack-out/17.js";
+import f from "../reverse-engineering/attempt2/webcrack-out/22.js";
+import F from "../reverse-engineering/attempt2/webcrack-out/27.js";
+import D from "../reverse-engineering/attempt2/webcrack-out/252.js";
+import Y from "../reverse-engineering/attempt2/webcrack-out/253.js";
+import y from "../reverse-engineering/attempt2/webcrack-out/8.js";
+import U from "../reverse-engineering/attempt2/webcrack-out/255.js";
+import T from "../reverse-engineering/attempt2/webcrack-out/256.js";
+import x from "../reverse-engineering/attempt2/webcrack-out/6.js";
+import R from "./scratch-cast.js";
+import G from "../reverse-engineering/attempt2/webcrack-out/70.js";
+import b from "../reverse-engineering/attempt2/webcrack-out/257.js";
+import S from "../reverse-engineering/attempt2/webcrack-out/258.js";
+import H from "../reverse-engineering/attempt2/webcrack-out/259.js";
+import v from "../reverse-engineering/attempt2/webcrack-out/260.js";
+import k from "../reverse-engineering/attempt2/webcrack-out/261.js";
+import j from "../reverse-engineering/attempt2/webcrack-out/262.js";
+import J from "../reverse-engineering/attempt2/webcrack-out/114.js";
+import z from "../reverse-engineering/attempt2/webcrack-out/263.js";
+import L from "../reverse-engineering/attempt2/webcrack-out/12.js";
+import O from "../reverse-engineering/attempt2/webcrack-out/9.js";
+import W from "../reverse-engineering/attempt2/webcrack-out/274.js";
+import K from "../reverse-engineering/attempt2/webcrack-out/275.js";
+import "../reverse-engineering/attempt2/webcrack-out/10.js";
+
+const a = _mod41_0.OrderedMap;
+const N = _mod16_1.validateJSON;
 
 function n(A, e) {
   return (
@@ -143,45 +187,6 @@ function o(A, e, t) {
   }
   return A;
 }
-const s = require("./32.js");
-const a = require("./41.js").OrderedMap;
-const B = require("./108.js");
-const c = require("./3.js");
-const g = require("./25.js");
-const E = require("./111.js");
-const Q = require("./1.js");
-require("./10.js");
-const u = require("./245.js");
-const l = require("./112.js");
-const h = require("./69.js");
-const w = require("./51.js");
-const C = require("./251.js");
-const I = require("./15.js");
-const M = require("./43.js");
-const d = require("./5.js");
-const p = require("./100.js");
-const m = require("./17.js");
-const f = require("./22.js");
-const F = require("./27.js");
-const D = require("./252.js");
-const Y = require("./253.js");
-const N = require("./16.js").validateJSON;
-const y = require("./8.js");
-const U = require("./255.js");
-const T = require("./256.js");
-const x = require("./6.js");
-const R = require("./2.js");
-const G = require("./70.js");
-const b = require("./257.js");
-const S = require("./258.js");
-const H = require("./259.js");
-const v = require("./260.js");
-const k = require("./261.js");
-const j = require("./262.js");
-const J = require("./114.js");
-const z = require("./263.js");
-const L = require("./12.js");
-const O = require("./9.js");
 const P = [f.SCALAR_TYPE, f.LIST_TYPE, f.BROADCAST_MESSAGE_TYPE];
 const V = {
   scratch3_control: require("./264.js"),
@@ -195,8 +200,6 @@ const V = {
   scratch3_procedures: require("./272.js"),
   pm_liveTests: require("./273.js"),
 };
-const W = require("./274.js");
-const K = require("./275.js");
 const _ = (() => {
   const A = {
     [c.ANGLE]: {
@@ -2658,4 +2661,4 @@ ${B.stringify(A)} // _twconfig_`;
     this.updatePrivacy();
   }
 }
-module.exports = eA;
+export default eA;
