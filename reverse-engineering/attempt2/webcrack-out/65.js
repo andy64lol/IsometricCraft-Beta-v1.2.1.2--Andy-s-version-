@@ -1,0 +1,20 @@
+const n = (0, require("./41.js").Record)({
+  id: null,
+  spriteName: null,
+  targetId: null,
+  opcode: null,
+  value: null,
+  params: null,
+  mode: "default",
+  sliderMin: 0,
+  sliderMax: 100,
+  isDiscrete: true,
+  x: null,
+  y: null,
+  width: 0,
+  height: 0,
+  visible: true,
+  variableId: null,
+  variableType: null,
+});
+module.exports = n;

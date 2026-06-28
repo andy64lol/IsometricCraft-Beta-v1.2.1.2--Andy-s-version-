@@ -1,0 +1,21 @@
+const t = typeof document == "undefined";
+const n = t ? "[0m" : "";
+const i = t ? "[90m" : "";
+const r = t ? "[36m" : "";
+const o = t ? "[33m" : "";
+const s = t ? "[31m" : "";
+const a = `${t ? "[34m" : ""}debug${n}`;
+const B = `${r}info${n}`;
+const c = `${o}warn${n}`;
+const g = `${s}error${n}`;
+const E = function (A = "") {
+  const e = (e) => E(A ? `${A} ${e}` : e);
+  const t = A ? [`${i}${A}${n}`] : [];
+  e.debug = e.log = console.debug.bind(console, ...t, a);
+  e.info = console.log.bind(console, ...t, B);
+  e.warn = e.warning = console.warn.bind(console, ...t, c);
+  e.error = console.error.bind(console, ...t, g);
+  return e;
+};
+E.enable = E.disable = () => {};
+module.exports = E;

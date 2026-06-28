@@ -1,0 +1,17 @@
+module.exports = {
+  SWITCH: "switchCase",
+  HEXAGON: "hexagon",
+  ROUND: "round",
+  SQUARE: "square",
+  LEAF: "leaf",
+  PLUS: "plus",
+  OCTAGONAL: "octagonal",
+  BUMPED: "bumped",
+  INDENTED: "indented",
+  SCRAPPED: "scrapped",
+  ARROW: "arrow",
+  TICKET: "ticket",
+  JIGSAW: "jigsaw",
+  INVERTED: "inverted",
+  PINCER: "pincer",
+};
