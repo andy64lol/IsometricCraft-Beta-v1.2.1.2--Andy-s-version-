@@ -1,0 +1,198 @@
+[
+  {
+    "id": "index",
+    "name": "scaffolding-entry",
+    "tier": "engine",
+    "desc": "Scaffolding entry point. Re-exports VM, Renderer, AudioEngine, JSZip and Storage. This is what index.html boots.",
+    "size": 56446
+  },
+  {
+    "id": "152",
+    "name": "scratch-vm-core",
+    "tier": "engine",
+    "desc": "Scratch VirtualMachine class. Controls project loading, green flag, pause/resume, threads, and target management.",
+    "size": 42675
+  },
+  {
+    "id": "482",
+    "name": "scratch-render-webgl",
+    "tier": "engine",
+    "desc": "scratch-render WebGL renderer. Manages the game canvas, sprite drawing, skin updates, and the overlay DOM layer.",
+    "size": 43066
+  },
+  {
+    "id": "544",
+    "name": "scratch-audio-engine",
+    "tier": "engine",
+    "desc": "scratch-audioengine. Wraps the Web Audio API context, manages sound effects and music playback for the project.",
+    "size": 4763
+  },
+  {
+    "id": "173",
+    "name": "scratch-vm-helpers",
+    "tier": "engine",
+    "desc": "Scratch VM support utilities. Object spread helpers, mixin functions and runtime support used throughout the VM.",
+    "size": 40962
+  },
+  {
+    "id": "107",
+    "name": "scratch-vm-runtime",
+    "tier": "engine",
+    "desc": "Scratch Runtime helper module. Manages targets (sprites/stage), threads, I/O devices and the main update loop.",
+    "size": 69844
+  },
+  {
+    "id": "1",
+    "name": "scratch-block-types",
+    "tier": "api",
+    "desc": "BlockType constants (BOOLEAN, COMMAND, HAT, LOOP, REPORTER…). Required by every Scratch extension module.",
+    "size": 220
+  },
+  {
+    "id": "2",
+    "name": "scratch-cast",
+    "tier": "api",
+    "desc": "Cast utility class. Provides toNumber(), toBoolean(), toString(), toRgbColorList() — safe type coercion for block args.",
+    "size": 2911
+  },
+  {
+    "id": "3",
+    "name": "scratch-argument-types",
+    "tier": "api",
+    "desc": "ArgumentType constants (ANGLE, BOOLEAN, COLOR, NUMBER, STRING, IMAGE, VARIABLE…). Used when defining extension blocks.",
+    "size": 348
+  },
+  {
+    "id": "0",
+    "name": "three-r153",
+    "tier": "rendering",
+    "desc": "Three.js r153 (full build). Used by the IsometricCraft extension to render the 3D isometric world scene.",
+    "size": 978274
+  },
+  {
+    "id": "19",
+    "name": "twgl-webgl-helper",
+    "tier": "rendering",
+    "desc": "TWGL.js 4.4.0 (Tiny WebGL). Used by scratch-render to simplify shader compilation, uniforms and texture management.",
+    "size": 143467
+  },
+  {
+    "id": "332",
+    "name": "three-geometry-utils",
+    "tier": "rendering",
+    "desc": "Three.js BufferGeometryUtils + MikkTSpace tangent computation. Add-on to three-r153 for advanced mesh processing.",
+    "size": 71148
+  },
+  {
+    "id": "60",
+    "name": "three-mikktspace",
+    "tier": "rendering",
+    "desc": "Three.js MikkTSpace tangent helper. Used by three-geometry-utils for PBR-correct normal-map tangent generation.",
+    "size": 20429
+  },
+  {
+    "id": "558",
+    "name": "fflate-compression",
+    "tier": "rendering",
+    "desc": "fflate fast compression library. Creates Worker blob URLs for background deflate/inflate; imports Three.js workers.",
+    "size": 77526
+  },
+  {
+    "id": "290",
+    "name": "isometriccraft-game-ext",
+    "tier": "game",
+    "desc": "IsometricCraft game extension (1.7 MB nested bundle). Contains the full 3D game logic, Three.js scene setup, block definitions and world rendering.",
+    "size": 1668120
+  },
+  {
+    "id": "417",
+    "name": "penguinmod-compositing-ext",
+    "tier": "extensions",
+    "desc": "PenguinMod canvas compositing extension. Exposes all 26 globalCompositeOperation blend modes, CSS filters, fonts and shadows as Scratch blocks.",
+    "size": 73477
+  },
+  {
+    "id": "68",
+    "name": "penguinmod-drawing-ext",
+    "tier": "extensions",
+    "desc": "PenguinMod drawing extension. Provides advanced canvas drawing blocks including custom shapes, paths and transforms.",
+    "size": 76659
+  },
+  {
+    "id": "413",
+    "name": "penguinmod-extra-ext",
+    "tier": "extensions",
+    "desc": "PenguinMod extra blocks extension. Additional utility blocks (BlockType + ArgumentType + SandboxRunner heavy).",
+    "size": 59002
+  },
+  {
+    "id": "425",
+    "name": "penguinmod-sandbox-ext",
+    "tier": "extensions",
+    "desc": "PenguinMod sandboxed JS extension. Runs JavaScript expressions in an isolated sandbox and returns results to Scratch.",
+    "size": 50806
+  },
+  {
+    "id": "299",
+    "name": "scratch-extension-misc",
+    "tier": "extensions",
+    "desc": "Scratch miscellaneous extension module. Uses BlockType, ArgumentType and Cast for additional built-in blocks.",
+    "size": 49514
+  },
+  {
+    "id": "395",
+    "name": "matter-physics-engine",
+    "tier": "physics",
+    "desc": "matter-js 0.20.0 (full build). 2D rigid-body physics engine used by a PenguinMod physics extension for Scratch sprites.",
+    "size": 171565
+  },
+  {
+    "id": "398",
+    "name": "expantanum-bignum",
+    "tier": "math",
+    "desc": "ExpantaNum arbitrary-precision number library. Handles numbers beyond JS safe integer range (resource counters, large values).",
+    "size": 75649
+  },
+  {
+    "id": "33",
+    "name": "jszip",
+    "tier": "utils",
+    "desc": "JSZip 3.x. Reads and writes .zip archives in the browser. Used by Scaffolding to load project.json from zip packages.",
+    "size": 219686
+  },
+  {
+    "id": "77",
+    "name": "dompurify-sanitizer",
+    "tier": "utils",
+    "desc": "DOMPurify 2.5.9. HTML sanitizer that prevents XSS when cloud variable values are inserted into the DOM.",
+    "size": 38096
+  },
+  {
+    "id": "106",
+    "name": "locale-language-map",
+    "tier": "utils",
+    "desc": "Scratch locale data. Maps ~30 language codes to display names and locale strings for the Scratch GUI/menus.",
+    "size": 78517
+  },
+  {
+    "id": "23",
+    "name": "node-buffer-polyfill",
+    "tier": "polyfills",
+    "desc": "Node.js Buffer polyfill for the browser. Provides Buffer.from(), Buffer.alloc() etc. required by JSZip and other modules.",
+    "size": 32664
+  },
+  {
+    "id": "334",
+    "name": "embedded-image-asset",
+    "tier": "assets",
+    "desc": "PNG image baked into the JS bundle as a base64 data URI. Likely a font texture atlas or fallback costume graphic.",
+    "size": 52202
+  },
+  {
+    "id": "543",
+    "name": "nested-project-data",
+    "tier": "assets",
+    "desc": "Nested Scratch project JSON data. Contains a sub-project embedded inside the main bundle (nested: { project: { … } }).",
+    "size": 28172
+  }
+]
